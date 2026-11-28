@@ -8,7 +8,7 @@ Un task manager per Linux semplice, scritto in Rust con GTK4: prende il tema di 
 - **Prestazioni:** le colonnine a tacche e i grafici verdi nei riquadri scuri di CPU (uno per processore logico, o uno solo) e memoria, più totali, swap, carico e tempo di accensione.
 - **In basso:** numero di processi, uso CPU e memoria.
 - **Menu ☰:** velocità di aggiornamento (alta, normale, bassa, in pausa), un grafico per CPU, thread del kernel (nascosti di serie, ma contati nel totale dei processi).
-- Interfaccia in italiano, inglese, tedesco, spagnolo e francese, secondo la lingua del desktop. Per provarne un'altra: `RUSTTOP_LINGUA=de rusttop`.
+- Interfaccia in italiano, inglese, tedesco, spagnolo, francese e portoghese, secondo la lingua del desktop. Per provarne un'altra: `RUSTTOP_LINGUA=de rusttop`.
 
 La percentuale di CPU di un processo è riferita a tutto il processore (0–100), come nel Task Manager. La memoria è quella residente non condivisa. I dati arrivano da `/proc`; Rusttop non usa la rete e non chiede privilegi.
 
@@ -44,6 +44,10 @@ Per assegnargli anche Win+T in GNOME:
 ```
 
 La scorciatoia si cambia o si toglie da Impostazioni → Tastiera → Scorciatoie personalizzate.
+
+## Come è scritto
+
+Il codice è scritto con l'aiuto di un'intelligenza artificiale (Claude); le scelte sono di una persona.
 
 ## Licenza
 
