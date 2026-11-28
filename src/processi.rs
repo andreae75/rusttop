@@ -39,6 +39,8 @@ pub struct Griglia {
     elenco: gio::ListStore,
     visibili: Rc<RefCell<HashMap<usize, Visibile>>>,
     kernel: Cell<bool>,
+    /// Vero mentre riordiniamo noi, per un aggiornamento dei dati.
+    aggiornando: Rc<Cell<bool>>,
 }
 
 impl Griglia {
@@ -148,6 +150,21 @@ impl Griglia {
         vista.set_model(Some(&scelta));
         vista.sort_by_column(per_cpu.as_ref(), gtk::SortType::Descending);
 
+        // Scegliendo un altro ordine si riparte dall'inizio della lista.
+        let aggiornando: Rc<Cell<bool>> = Rc::default();
+        if let Some(ordine) = vista.sorter() {
+            let nostro = aggiornando.clone();
+            let griglia = vista.downgrade();
+            ordine.connect_changed(move |_, _| {
+                if !nostro.get()
+                    && let Some(g) = griglia.upgrade()
+                    && g.model().is_some_and(|m| m.n_items() > 0)
+                {
+                    g.scroll_to(0, None, gtk::ListScrollFlags::NONE, None);
+                }
+            });
+        }
+
         let contenitore = gtk::ScrolledWindow::builder()
             .child(&vista)
             .vexpand(true)
@@ -161,6 +178,7 @@ impl Griglia {
             elenco,
             visibili,
             kernel: Cell::new(false),
+            aggiornando,
         }
     }
 
@@ -205,7 +223,9 @@ impl Griglia {
         let scorrimento = self.contenitore.vadjustment();
         let dove = scorrimento.value();
         if let Some(ordine) = self.vista.sorter() {
+            self.aggiornando.set(true);
             ordine.changed(gtk::SorterChange::Different);
+            self.aggiornando.set(false);
         }
         // Spostarsi di un pixel e tornare fa dimenticare a GTK la vecchia riga.
         scorrimento.set_value(if dove >= 1.0 { dove - 1.0 } else { dove + 1.0 });

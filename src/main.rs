@@ -208,6 +208,9 @@ fn costruisci(app: &gtk::Application) {
     );
 
     let intestazione = gtk::HeaderBar::new();
+    // L'icona la mettiamo noi: senza questo, con "icon" nella disposizione dei
+    // pulsanti di GNOME ne comparirebbero due.
+    intestazione.set_decoration_layout(Some(":minimize,maximize,close"));
     // L'icona di Rusttop in alto a sinistra, come in Rustabile.
     let icona = gtk::Image::from_icon_name(ID);
     icona.set_pixel_size(20);
