@@ -1,6 +1,6 @@
 [package]
 name = "rusttop"
-version = "0.3.1"
+version = "0.3.2"
 edition = "2024"
 description = "Un task manager per Linux semplice"
 license = "MIT"

@@ -369,7 +369,12 @@ fn menu_del_tasto_destro(stato: &Rc<Stato>) {
         }
     });
     stato.griglia.vista.add_controller(gesto);
-    stato.finestra.connect_destroy(move |_| popover.unparent());
+    // Il menu va staccato quando se ne va la griglia che lo regge: più tardi,
+    // alla chiusura della finestra, GTK la troverebbe ancora con un figlio.
+    stato
+        .griglia
+        .contenitore
+        .connect_destroy(move |_| popover.unparent());
 }
 
 fn main() -> glib::ExitCode {

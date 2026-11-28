@@ -45,6 +45,12 @@ Per assegnargli anche Win+T in GNOME:
 
 La scorciatoia si cambia o si toglie da Impostazioni → Tastiera → Scorciatoie personalizzate.
 
+Per costruire invece il pacchetto `.deb` (lo trovi in `dist/`, va fatto sulla versione di Debian o Ubuntu a cui è destinato):
+
+```bash
+./pacchetto.sh
+```
+
 ## Come è scritto
 
 Il codice è scritto con l'aiuto di un'intelligenza artificiale (Claude); le scelte sono di una persona.
