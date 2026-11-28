@@ -10,13 +10,17 @@ ID=io.github.andreae75.Rusttop
 VERSIONE=$(sed -n '0,/^version = "\(.*\)"/s//\1/p' Cargo.toml | head -1)
 ARCH=$(dpkg --print-architecture)
 
+# Nel programma non devono finire i percorsi di chi lo compila (nome utente
+# compreso). Cartella di compilazione a parte, per non rifare quella normale.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$PWD=$PACCHETTO --remap-path-prefix=$HOME=~"
+export CARGO_TARGET_DIR="$PWD/target/pacchetto"
 cargo build --release --locked
 
 lavoro=$(mktemp -d)
 trap 'rm -rf "$lavoro"' EXIT
 radice="$lavoro/$PACCHETTO"
 
-install -Dm755 "target/release/$PACCHETTO" "$radice/usr/bin/$PACCHETTO"
+install -Dm755 "$CARGO_TARGET_DIR/release/$PACCHETTO" "$radice/usr/bin/$PACCHETTO"
 strip "$radice/usr/bin/$PACCHETTO"
 install -Dm644 "data/$ID.desktop" "$radice/usr/share/applications/$ID.desktop"
 install -Dm644 "data/icons/$ID.svg" "$radice/usr/share/icons/hicolor/scalable/apps/$ID.svg"
