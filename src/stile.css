@@ -1,0 +1,158 @@
+/* Il grigio, il blu e i bordi in rilievo di Windows NT 4.0. */
+
+window, window.background, popover {
+  background-color: #c0c0c0;
+  color: #000000;
+  font-family: "Microsoft Sans Serif", "MS Sans Serif", "Liberation Sans", sans-serif;
+  font-size: 12px;
+}
+
+window.csd, window.csd decoration {
+  border-radius: 0;
+}
+
+window.csd {
+  padding: 2px;
+  box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #000000, inset 2px 2px #ffffff,
+    inset -2px -2px #808080, 2px 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+window label { color: #000000; }
+
+/* Barra del titolo */
+window .titolo {
+  background: #000080;
+  min-height: 20px;
+  margin: 2px 2px 0 2px;
+  padding: 0 2px 0 3px;
+}
+window .titolo label { color: #ffffff; font-weight: bold; margin-left: 3px; }
+window .titolo:backdrop { background: #808080; }
+window .titolo:backdrop label { color: #c0c0c0; }
+
+/* Pulsanti in rilievo, premuti quando si cliccano */
+button {
+  background: #c0c0c0;
+  color: #000000;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #000000, inset 2px 2px #dfdfdf,
+    inset -2px -2px #808080;
+  min-height: 0;
+  min-width: 0;
+  padding: 3px 10px;
+  outline: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  transition: none;
+}
+button:hover { background: #c0c0c0; }
+button:active {
+  background: #c0c0c0;
+  box-shadow: inset 1px 1px #000000, inset -1px -1px #ffffff, inset 2px 2px #808080,
+    inset -2px -2px #dfdfdf;
+}
+button:focus-visible label { outline: 1px dotted #000000; outline-offset: 1px; }
+button:disabled label { color: #808080; text-shadow: 1px 1px #ffffff; }
+button.largo { min-width: 96px; padding: 4px 10px; }
+button.comando {
+  min-width: 16px;
+  min-height: 14px;
+  padding: 0;
+  margin-left: 1px;
+  font-weight: bold;
+}
+window .titolo button.comando label { color: #000000; margin: 0; }
+
+/* Menu */
+popovermenubar, menubar { background: #c0c0c0; color: #000000; padding: 1px; border: none; box-shadow: none; }
+popovermenubar > item { padding: 2px 7px; border-radius: 0; min-height: 0; box-shadow: none; }
+popover { background: transparent; }
+popovermenubar > item:selected, popovermenubar > item:hover { background: #000080; box-shadow: none; border-bottom: none; }
+popovermenubar > item:selected label, popovermenubar > item:hover label { color: #ffffff; }
+popover > arrow { background: transparent; border: none; }
+popover > contents {
+  background: #c0c0c0;
+  color: #000000;
+  border: none;
+  border-radius: 0;
+  padding: 3px;
+  box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #000000, inset 2px 2px #ffffff,
+    inset -2px -2px #808080;
+}
+popover modelbutton { border-radius: 0; min-height: 0; padding: 3px 12px; }
+popover modelbutton:hover, popover modelbutton:selected { background: #000080; }
+popover modelbutton:hover label, popover modelbutton:selected label { color: #ffffff; }
+
+/* Schede */
+notebook { background: #c0c0c0; border: none; margin: 2px 4px; }
+notebook > header { background: #c0c0c0; border: none; box-shadow: none; }
+notebook > header > tabs > tab {
+  background: #c0c0c0;
+  border: none;
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 1px 1px #ffffff, inset -1px 0 #000000, inset -2px 0 #808080;
+  min-height: 0;
+  min-width: 0;
+  padding: 3px 10px;
+  margin: 2px 0 0 0;
+}
+notebook > header > tabs > tab:checked { margin-top: 0; padding-bottom: 5px; font-weight: normal; }
+notebook > stack {
+  background: #c0c0c0;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #000000, inset -2px -2px #808080;
+}
+.pagina { padding: 9px; }
+
+/* Rientri */
+.incassato {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  border-radius: 0;
+}
+
+/* Griglia dei processi */
+columnview.griglia, columnview.griglia > listview { background: #ffffff; color: #000000; }
+columnview.griglia > header > button {
+  background: #c0c0c0;
+  padding: 2px 6px;
+  font-weight: normal;
+}
+columnview.griglia > listview > row { min-height: 0; padding: 0; border-radius: 0; }
+columnview.griglia > listview > row > cell { padding: 1px 6px; min-height: 0; }
+columnview.griglia > listview > row:hover { background: transparent; }
+columnview.griglia > listview > row:selected { background: #000080; }
+columnview.griglia > listview > row:selected label { color: #ffffff; }
+
+scrollbar { background: #dfdfdf; border: none; }
+scrollbar slider {
+  background: #c0c0c0;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  min-width: 15px;
+  min-height: 24px;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #000000, inset 2px 2px #dfdfdf,
+    inset -2px -2px #808080;
+}
+
+/* Riquadri col titolo */
+frame {
+  border: 1px solid #808080;
+  border-radius: 0;
+  box-shadow: 1px 1px #ffffff, inset 1px 1px #ffffff;
+  padding: 3px 7px 7px 7px;
+}
+frame > label { margin-bottom: 3px; }
+
+/* Barra di stato */
+.stato { padding: 2px; }
+.stato > label {
+  padding: 2px 6px;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+}
+
+.dialogo { padding: 18px 20px 12px 20px; }
+
+/* GTK dà alla barra del titolo l'altezza di GNOME: qui è bassa. */
+window > .titlebar { min-height: 0; padding: 0; border: none; box-shadow: none; background: #c0c0c0; }

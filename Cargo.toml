@@ -1,0 +1,16 @@
+[package]
+name = "rusttop"
+version = "0.1.0"
+edition = "2024"
+description = "Un task manager per Linux con l'aspetto di quello di Windows NT 4.0"
+license = "MIT"
+authors = ["andreae75"]
+repository = "https://github.com/andreae75/rusttop"
+
+[dependencies]
+gtk = { version = "0.11.5", package = "gtk4", features = ["v4_12"] }
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+strip = true
