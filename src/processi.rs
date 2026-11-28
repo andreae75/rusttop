@@ -45,7 +45,8 @@ impl Griglia {
     pub fn nuova() -> Self {
         let elenco = gio::ListStore::new::<glib::BoxedAnyObject>();
         let vista = gtk::ColumnView::new(None::<gtk::SingleSelection>);
-        vista.add_css_class("griglia");
+        vista.add_css_class("processi");
+        vista.add_css_class("data-table");
         let visibili: Rc<RefCell<HashMap<usize, Visibile>>> = Rc::default();
 
         let colonne: [(T, f32, i32, Scrivi, Confronta); 5] = [
@@ -152,7 +153,6 @@ impl Griglia {
             .vexpand(true)
             .overlay_scrolling(false)
             .build();
-        contenitore.add_css_class("incassato");
 
         Griglia {
             contenitore,

@@ -62,10 +62,7 @@ macro_rules! testi {
 
 testi! {
     Separatore: ".", ",", ".", ".", "\u{202f}";
-    Titolo: "Task Manager - Rusttop", "Rusttop Task Manager", "Rusttop Task-Manager", "Administrador de tareas - Rusttop", "Gestionnaire des tâches - Rusttop";
-    File: "_File", "_File", "_Datei", "_Archivo", "_Fichier";
     Esci: "_Esci", "E_xit", "_Beenden", "_Salir", "_Quitter";
-    Visualizza: "_Visualizza", "_View", "_Ansicht", "_Ver", "_Affichage";
     AggiornaOra: "Aggiorna ora", "Refresh Now", "Jetzt aktualisieren", "Actualizar ahora", "Actualiser maintenant";
     Velocita: "Velocità di aggiornamento", "Update Speed", "Aktualisierungsrate", "Velocidad de actualización", "Vitesse d’actualisation";
     Alta: "Alta", "High", "Hoch", "Alta", "Haute";
@@ -74,9 +71,8 @@ testi! {
     Pausa: "In pausa", "Paused", "Angehalten", "En pausa", "En pause";
     UnGraficoPerCpu: "Un grafico per ogni CPU", "One Graph Per CPU", "Ein Diagramm pro CPU", "Un gráfico por CPU", "Un graphique par UC";
     ThreadKernel: "Mostra i thread del kernel", "Show Kernel Threads", "Kernel-Threads anzeigen", "Mostrar hilos del núcleo", "Afficher les threads du noyau";
-    Aiuto: "?", "_Help", "_?", "_?", "_?";
     Informazioni: "Informazioni su Rusttop", "About Rusttop", "Info über Rusttop", "Acerca de Rusttop", "À propos de Rusttop";
-    Descrizione: "Un task manager per Linux come quello di Windows NT 4.0, scritto in Rust.\nLicenza MIT.", "A Windows NT 4.0 style task manager for Linux, written in Rust.\nMIT License.", "Ein Task-Manager für Linux im Stil von Windows NT 4.0, in Rust.\nMIT-Lizenz.", "Un administrador de tareas para Linux al estilo de Windows NT 4.0, en Rust.\nLicencia MIT.", "Un gestionnaire des tâches pour Linux façon Windows NT 4.0, en Rust.\nLicence MIT.";
+    Descrizione: "Un task manager per Linux semplice, scritto in Rust.", "A simple task manager for Linux, written in Rust.", "Ein einfacher Task-Manager für Linux, in Rust.", "Un administrador de tareas sencillo para Linux, en Rust.", "Un gestionnaire des tâches simple pour Linux, en Rust.";
     Processi: "Processi", "Processes", "Prozesse", "Procesos", "Processus";
     Prestazioni: "Prestazioni", "Performance", "Leistung", "Rendimiento", "Performances";
     Immagine: "Nome immagine", "Image Name", "Abbildname", "Nombre de imagen", "Nom de l’image";
@@ -86,13 +82,11 @@ testi! {
     Memoria: "Memoria", "Mem Usage", "Speicher", "Memoria", "Mémoire";
     TerminaProcesso: "_Termina processo", "_End Process", "Prozess _beenden", "_Terminar proceso", "_Terminer le processus";
     ForzaChiusura: "Forza chiusura", "Force Kill", "Sofort beenden", "Forzar cierre", "Forcer l’arrêt";
-    Attenzione: "Avviso di Task Manager", "Task Manager Warning", "Task-Manager - Warnung", "Advertencia del administrador", "Avertissement";
     DomandaTermina: "Terminare il processo? I dati non salvati possono andare persi.", "End this process? Unsaved data may be lost.", "Prozess beenden? Nicht gespeicherte Daten können verloren gehen.", "¿Terminar el proceso? Se pueden perder datos no guardados.", "Terminer le processus ? Les données non enregistrées peuvent être perdues.";
     DomandaForza: "Forzare la chiusura? Il processo non potrà salvare nulla.", "Force kill? The process will not be able to save anything.", "Sofort beenden? Der Prozess kann nichts mehr speichern.", "¿Forzar el cierre? El proceso no podrá guardar nada.", "Forcer l’arrêt ? Le processus ne pourra rien enregistrer.";
+    Annulla: "Annulla", "Cancel", "Abbrechen", "Cancelar", "Annuler";
+    Menu: "Menu", "Menu", "Menü", "Menú", "Menu";
     Impossibile: "Impossibile terminare il processo", "Unable to terminate process", "Prozess kann nicht beendet werden", "No se puede terminar el proceso", "Impossible de terminer le processus";
-    Si: "Sì", "Yes", "Ja", "Sí", "Oui";
-    No: "No", "No", "Nein", "No", "Non";
-    Ok: "OK", "OK", "OK", "Aceptar", "OK";
     UsoCpu: "Uso CPU", "CPU Usage", "CPU-Auslastung", "Uso de CPU", "Utilisation UC";
     CronologiaCpu: "Cronologia uso CPU", "CPU Usage History", "Verlauf der CPU-Auslastung", "Historial de uso de CPU", "Historique de l’UC";
     UsoMemoria: "Uso memoria", "MEM Usage", "Speicherauslastung", "Uso de memoria", "Mémoire utilisée";

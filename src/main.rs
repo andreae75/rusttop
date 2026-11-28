@@ -1,7 +1,6 @@
-//! Rusttop: un task manager per Linux con l'aspetto di quello di Windows NT 4.0.
+//! Rusttop: un task manager per Linux, semplice.
 
 mod dati;
-mod finestre;
 mod lingua;
 mod prestazioni;
 mod processi;
@@ -84,34 +83,47 @@ impl Stato {
                 return;
             };
             if let Err(errore) = dati::termina(pid, avvio, forza) {
-                finestre::messaggio(
-                    &stato.finestra,
-                    t(T::Impossibile),
-                    &format!("{} (PID {pid})\n{errore}", t(T::Impossibile)),
-                    None,
-                );
+                gtk::AlertDialog::builder()
+                    .modal(true)
+                    .message(t(T::Impossibile))
+                    .detail(format!("PID {pid}: {errore}"))
+                    .build()
+                    .show(Some(&stato.finestra));
             }
             // Un attimo di tempo perché il processo se ne vada, poi si rilegge.
             glib::timeout_add_local_once(Duration::from_millis(300), move || stato.aggiorna());
         };
-        finestre::messaggio(
-            &self.finestra,
-            t(T::Attenzione),
-            &format!("{nome} (PID {pid})\n\n{}", t(domanda)),
-            Some(Box::new(fai)),
-        );
+        let conferma = if forza {
+            T::ForzaChiusura
+        } else {
+            T::TerminaProcesso
+        };
+        // La scelta predefinita, anche con Esc, è Annulla.
+        gtk::AlertDialog::builder()
+            .modal(true)
+            .message(format!("{nome} (PID {pid})"))
+            .detail(t(domanda))
+            .buttons([t(T::Annulla), &t(conferma).replace('_', "")])
+            .cancel_button(0)
+            .default_button(0)
+            .build()
+            .choose(
+                Some(&self.finestra),
+                gio::Cancellable::NONE,
+                move |scelta| {
+                    if scelta == Ok(1) {
+                        fai();
+                    }
+                },
+            );
     }
 }
 
-fn menu() -> gtk::PopoverMenuBar {
-    let radice = gio::Menu::new();
+fn pulsante_menu() -> gtk::MenuButton {
+    let modello = gio::Menu::new();
 
-    let file = gio::Menu::new();
-    file.append(Some(t(T::Esci)), Some("app.esci"));
-    radice.append_submenu(Some(t(T::File)), &file);
-
-    let vista = gio::Menu::new();
-    vista.append(Some(t(T::AggiornaOra)), Some("win.aggiorna"));
+    let aggiornamento = gio::Menu::new();
+    aggiornamento.append(Some(t(T::AggiornaOra)), Some("win.aggiorna"));
     let velocita = gio::Menu::new();
     for (nome, valore) in [
         (T::Alta, "500"),
@@ -121,18 +133,26 @@ fn menu() -> gtk::PopoverMenuBar {
     ] {
         velocita.append(Some(t(nome)), Some(&format!("win.velocita::{valore}")));
     }
-    vista.append_submenu(Some(t(T::Velocita)), &velocita);
+    aggiornamento.append_submenu(Some(t(T::Velocita)), &velocita);
+    modello.append_section(None, &aggiornamento);
+
     let scelte = gio::Menu::new();
     scelte.append(Some(t(T::UnGraficoPerCpu)), Some("win.per-cpu"));
     scelte.append(Some(t(T::ThreadKernel)), Some("win.kernel"));
-    vista.append_section(None, &scelte);
-    radice.append_submenu(Some(t(T::Visualizza)), &vista);
+    modello.append_section(None, &scelte);
 
-    let aiuto = gio::Menu::new();
-    aiuto.append(Some(t(T::Informazioni)), Some("win.informazioni"));
-    radice.append_submenu(Some(t(T::Aiuto)), &aiuto);
+    let generale = gio::Menu::new();
+    generale.append(Some(t(T::Informazioni)), Some("win.informazioni"));
+    generale.append(Some(t(T::Esci)), Some("app.esci"));
+    modello.append_section(None, &generale);
 
-    gtk::PopoverMenuBar::from_model(Some(&radice))
+    let menu = gtk::MenuButton::new();
+    menu.set_icon_name("open-menu-symbolic");
+    menu.set_tooltip_text(Some(t(T::Menu)));
+    menu.add_css_class("flat");
+    menu.set_primary(true);
+    menu.set_menu_model(Some(&modello));
+    menu
 }
 
 fn azione(stato: &Rc<Stato>, nome: &str, fai: impl Fn(&Rc<Stato>) + 'static) {
@@ -167,56 +187,62 @@ fn costruisci(app: &gtk::Application) {
     }
     let finestra = gtk::ApplicationWindow::builder()
         .application(app)
-        .title(t(T::Titolo))
+        .title("Rusttop")
         .default_width(560)
         .default_height(620)
         .build();
-    finestre::barra_del_titolo(&finestra, t(T::Titolo), true);
 
     let lettore = Lettore::nuovo();
     let processori = dati::processori();
     let griglia = Griglia::nuova();
     let pannello = Pannello::nuovo(processori);
 
-    let radice = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    radice.append(&menu());
-
-    let schede = gtk::Notebook::new();
+    let schede = gtk::Stack::new();
     schede.set_vexpand(true);
-
-    let pagina_processi = gtk::Box::new(gtk::Orientation::Vertical, 8);
-    pagina_processi.add_css_class("pagina");
-    pagina_processi.append(&griglia.contenitore);
-    let sotto = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    sotto.set_halign(gtk::Align::End);
-    let termina = gtk::Button::with_mnemonic(t(T::TerminaProcesso));
-    termina.add_css_class("largo");
-    termina.set_sensitive(false);
-    sotto.append(&termina);
-    pagina_processi.append(&sotto);
-    schede.append_page(
-        &pagina_processi,
-        Some(&gtk::Label::new(Some(t(T::Processi)))),
-    );
-
+    schede.add_titled(&griglia.contenitore, Some("processi"), t(T::Processi));
     pannello.contenitore.add_css_class("pagina");
-    schede.append_page(
+    schede.add_titled(
         &pannello.contenitore,
-        Some(&gtk::Label::new(Some(t(T::Prestazioni)))),
+        Some("prestazioni"),
+        t(T::Prestazioni),
     );
-    radice.append(&schede);
 
-    let barra_di_stato = gtk::Box::new(gtk::Orientation::Horizontal, 2);
-    barra_di_stato.add_css_class("stato");
-    let barra: [gtk::Label; 3] = std::array::from_fn(|i| {
+    let intestazione = gtk::HeaderBar::new();
+    // L'icona di Rusttop in alto a sinistra, come in Rustabile.
+    let icona = gtk::Image::from_icon_name(ID);
+    icona.set_pixel_size(20);
+    icona.set_margin_start(4);
+    intestazione.pack_start(&icona);
+    let selettore = gtk::StackSwitcher::new();
+    selettore.set_stack(Some(&schede));
+    intestazione.set_title_widget(Some(&selettore));
+    intestazione.pack_end(&pulsante_menu());
+    finestra.set_titlebar(Some(&intestazione));
+
+    // In basso: i numeri a sinistra, "Termina processo" a destra.
+    let sotto = gtk::ActionBar::new();
+    let barra: [gtk::Label; 3] = std::array::from_fn(|_| {
         let etichetta = gtk::Label::new(None);
-        etichetta.set_xalign(0.0);
-        etichetta.set_hexpand(i == 2);
-        etichetta.set_width_chars(if i == 2 { 0 } else { 15 });
-        barra_di_stato.append(&etichetta);
+        etichetta.set_margin_start(6);
+        etichetta.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        etichetta.add_css_class("caption");
+        etichetta.add_css_class("dim-label");
+        etichetta.add_css_class("numeric");
+        sotto.pack_start(&etichetta);
         etichetta
     });
-    radice.append(&barra_di_stato);
+    let termina = gtk::Button::with_mnemonic(t(T::TerminaProcesso));
+    termina.add_css_class("destructive-action");
+    termina.set_sensitive(false);
+    sotto.pack_end(&termina);
+    let pulsante = termina.clone();
+    schede.connect_visible_child_name_notify(move |s| {
+        pulsante.set_visible(s.visible_child_name().as_deref() == Some("processi"));
+    });
+
+    let radice = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    radice.append(&schede);
+    radice.append(&sotto);
     finestra.set_child(Some(&radice));
 
     let stato = Rc::new(Stato {
@@ -243,16 +269,17 @@ fn costruisci(app: &gtk::Application) {
     azione(&stato, "termina", |s| s.termina(false));
     azione(&stato, "forza", |s| s.termina(true));
     azione(&stato, "informazioni", |s| {
-        finestre::messaggio(
-            &s.finestra,
-            t(T::Informazioni),
-            &format!(
-                "Rusttop {}\n\n{}",
-                env!("CARGO_PKG_VERSION"),
-                t(T::Descrizione)
-            ),
-            None,
-        );
+        gtk::AboutDialog::builder()
+            .transient_for(&s.finestra)
+            .modal(true)
+            .program_name("Rusttop")
+            .logo_icon_name(ID)
+            .version(env!("CARGO_PKG_VERSION"))
+            .comments(t(T::Descrizione))
+            .license_type(gtk::License::MitX11)
+            .website(env!("CARGO_PKG_REPOSITORY"))
+            .build()
+            .present();
     });
     interruttore(&stato, "per-cpu", true, |s, si| {
         s.pannello.un_grafico_per_cpu(si)
@@ -351,13 +378,8 @@ fn main() -> glib::ExitCode {
             gtk::style_context_add_provider_for_display(
                 &schermo,
                 &stile,
-                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION + 1,
+                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
             );
-        }
-        // Il grigio di NT non ha un tema scuro.
-        if let Some(impostazioni) = gtk::Settings::default() {
-            impostazioni.set_gtk_application_prefer_dark_theme(false);
-            impostazioni.set_gtk_theme_name(Some("Default"));
         }
         let esci = gio::SimpleAction::new("esci", None);
         let a = app.downgrade();

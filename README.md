@@ -1,13 +1,13 @@
 # Rusttop
 
-Un task manager per Linux con l'aspetto di quello di Windows NT 4.0, scritto in Rust con GTK4.
+Un task manager per Linux semplice, scritto in Rust con GTK4: prende il tema di GNOME, come [Rustabile](https://github.com/andreae75/rustabile).
 
 ![Icona](data/icons/io.github.andreae75.Rusttop.svg)
 
 - **Processi:** nome, PID, utente, CPU e memoria; si ordina cliccando sulle colonne. **Termina processo** (pulsante o Canc) chiede conferma e manda `SIGTERM`; con il tasto destro, o Maiusc+Canc, **Forza chiusura** (`SIGKILL`). Si possono chiudere solo i propri processi: per quelli degli altri il sistema rifiuta e Rusttop lo dice.
-- **Prestazioni:** le colonnine a tacche e i grafici verdi su nero di CPU (uno per processore logico, o uno solo) e memoria, più totali, swap, carico e tempo di accensione.
-- **Barra di stato:** numero di processi, uso CPU e memoria.
-- **Visualizza:** velocità di aggiornamento (alta, normale, bassa, in pausa), un grafico per CPU, thread del kernel (nascosti di serie, ma contati nel totale dei processi).
+- **Prestazioni:** le colonnine a tacche e i grafici verdi nei riquadri scuri di CPU (uno per processore logico, o uno solo) e memoria, più totali, swap, carico e tempo di accensione.
+- **In basso:** numero di processi, uso CPU e memoria.
+- **Menu ☰:** velocità di aggiornamento (alta, normale, bassa, in pausa), un grafico per CPU, thread del kernel (nascosti di serie, ma contati nel totale dei processi).
 - Interfaccia in italiano, inglese, tedesco, spagnolo e francese, secondo la lingua del desktop. Per provarne un'altra: `RUSTTOP_LINGUA=de rusttop`.
 
 La percentuale di CPU di un processo è riferita a tutto il processore (0–100), come nel Task Manager. La memoria è quella residente non condivisa. I dati arrivano da `/proc`; Rusttop non usa la rete e non chiede privilegi.
@@ -47,4 +47,4 @@ La scorciatoia si cambia o si toglie da Impostazioni → Tastiera → Scorciatoi
 
 ## Licenza
 
-MIT. Il progetto non è collegato a Microsoft; l'aspetto è un omaggio ridisegnato da zero in CSS.
+MIT. La versione con l'aspetto di Windows NT 4.0 è la [0.1.0](https://github.com/andreae75/rusttop/releases/tag/v0.1.0).

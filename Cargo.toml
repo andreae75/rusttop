@@ -2,7 +2,7 @@
 name = "rusttop"
 version = "0.1.0"
 edition = "2024"
-description = "Un task manager per Linux con l'aspetto di quello di Windows NT 4.0"
+description = "Un task manager per Linux semplice"
 license = "MIT"
 authors = ["andreae75"]
 repository = "https://github.com/andreae75/rusttop"
